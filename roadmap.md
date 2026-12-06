@@ -18,3 +18,10 @@
 - [x] Vault and centralized file management
 - [x] Searchable activity logs, application settings and admin profile
 - [x] Demo reset/export, regression tests and browser verification
+
+# Single-owner platform update
+- [x] Preserve all existing CRM work and demo storage
+- [x] Dedicated /admin owner login, restricted navigation and separate profile
+- [x] User management, approval requests, account control and activity dashboard
+- [x] Demo invitations/recovery and per-user CRM sessions/data separation
+- [x] Rule tests, existing regression tests and browser verification

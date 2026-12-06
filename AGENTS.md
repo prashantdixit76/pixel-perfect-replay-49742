@@ -34,6 +34,9 @@ use the editor.
 - The root workspace provider owns cross-page state and the shell hides private demo screens until a demo session exists; frontend gating is an interaction prototype, not a security boundary.
 - Keep vault items metadata-only and credentials dummy-only until encrypted authenticated storage is integrated; masking must never be presented as encryption.
 - Content pages are top-level TanStack routes with leaf metadata; the project detail route is un-nested to avoid rendering the project list around the workspace.
-- Keep `/backend` under its own admin layout and demo-session adapter, with a separate admin profile/settings store and shared workspace project data; normal CRM sessions must not open the admin demo.
+- Preserve legacy `/backend` modules and storage but redirect their URLs into `/admin`; this keeps prior work without exposing a third access area.
+- Keep the owner prototype in `src/features/owner` with replaceable browser-only adapters, its own session/profile and a route-level demo gate; production authorization must replace these checks with server-validated ownership.
+- Scope CRM persistence by regular-user ID while retaining the original workspace key for the original demo user; this isolates new demo workspaces without resetting existing data.
+- Demo password invitations are expiring single-use hashed-token previews and never sent emails; future account creation, recovery, approval and access controls must run through authenticated server operations.
 - Admin template application copies defaults into new tasks, and target defaults are copied only on explicit per-project action; global edits must not mutate existing project commitments.
 - Admin upload previews use temporary object URLs while only file metadata persists, and application theme selection follows the current surface; this preserves clear demo storage limits and independent appearance preferences.

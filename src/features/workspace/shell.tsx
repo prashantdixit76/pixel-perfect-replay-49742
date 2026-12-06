@@ -23,6 +23,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { Brand, IconButton, projectLink, TaskEditor } from "./shared";
 import { useWorkspace } from "./store";
 import { getNotifications, type Task } from "./models";
+import { AuthView } from "./settings-auth";
 const navigation = [
   { title: "Overview", to: "/" as const, icon: LayoutDashboard },
   { title: "Projects", to: "/projects" as const, icon: FolderKanban },
@@ -46,7 +47,15 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const notifications = getNotifications(data);
   const unread = notifications.filter((n) => !data.readNotifications.includes(n.id)).length;
   useEffect(() => {
-    if (ready && !session && path !== "/auth" && !path.startsWith("/backend"))
+    if (
+      ready &&
+      !session &&
+      path !== "/" &&
+      path !== "/auth" &&
+      path !== "/reset-password" &&
+      !path.startsWith("/backend") &&
+      !path.startsWith("/admin")
+    )
       void navigate({ to: "/auth", replace: true });
   }, [ready, session, path, navigate]);
   useEffect(() => {
@@ -75,7 +84,14 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
     setProfileMenu(false);
     void navigate({ to: "/auth", replace: true });
   };
-  if (path === "/auth" || path.startsWith("/backend")) return <>{children}</>;
+  if (
+    path === "/auth" ||
+    path === "/reset-password" ||
+    path.startsWith("/backend") ||
+    path.startsWith("/admin")
+  )
+    return <>{children}</>;
+  if (ready && !session && path === "/") return <AuthView />;
   if (!ready || !session)
     return (
       <div className="loading-workspace">

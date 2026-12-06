@@ -8,15 +8,16 @@ import {
   nextMonthlyDue,
 } from "./models";
 import { demoAuthService, workspaceService } from "./services";
+import { regularDemo } from "../owner/models";
 describe("NWP workspace rules", () => {
   it("schedules monthly reminders one month later and clamps short months", () => {
     expect(nextMonthlyDue("2026-12-08")).toBe("2027-01-08");
     expect(nextMonthlyDue("2027-01-31")).toBe("2027-02-28");
     expect(nextMonthlyDue("2028-01-31")).toBe("2028-02-29");
   });
-  it("rejects demo passwords shorter than six characters", async () => {
+  it("rejects credentials that do not belong to an approved demo account", async () => {
     await expect(demoAuthService.signIn("demo@example.com", "short", false)).rejects.toThrow(
-      "at least 6 characters",
+      "incorrect",
     );
   });
   it("calculates all dashboard totals from projects and tasks", () => {
@@ -100,14 +101,14 @@ describe("NWP workspace rules", () => {
     ).toBe("Needs attention");
   });
   it("does not persist sign-in passwords", async () => {
-    await demoAuthService.signIn("demo@example.com", "made-up-password", false);
-    expect(sessionStorage.getItem("nwp-demo-session")).not.toContain("made-up-password");
+    await demoAuthService.signIn(regularDemo.email, regularDemo.password, false);
+    expect(sessionStorage.getItem("nwp-demo-session")).not.toContain(regularDemo.password);
     demoAuthService.signOut();
     expect(demoAuthService.load()).toBeNull();
   });
-  it("rejects invalid demo email addresses", async () => {
+  it("rejects unregistered login IDs", async () => {
     await expect(demoAuthService.signIn("not-an-email", "made-up-password", false)).rejects.toThrow(
-      "valid email",
+      "incorrect",
     );
   });
   it("persists and restores frontend project changes", () => {

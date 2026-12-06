@@ -34,6 +34,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       }
   }, [admin, ready]);
   useEffect(() => {
+    if (path.startsWith("/admin")) return;
     document.documentElement.classList.toggle(
       "dark",
       path.startsWith("/backend") ? admin.settings.theme === "dark" : data.profile.theme === "dark",

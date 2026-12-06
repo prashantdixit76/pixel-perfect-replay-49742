@@ -21,6 +21,8 @@ import { toast } from "sonner";
 import { useWorkspace } from "./store";
 import { priorities, taskStatuses, type Profile } from "./models";
 import { Brand, PageHeading, Field, IconButton } from "./shared";
+import { regularDemo } from "../owner/models";
+import { JoinRequestForm } from "../owner/join-request";
 export function AuthView() {
   const { signIn, enterDemo, ready, session } = useWorkspace();
   const navigate = useNavigate();
@@ -30,6 +32,7 @@ export function AuthView() {
   const [forgot, setForgot] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
   const [resetDone, setResetDone] = useState(false);
+  const [join, setJoin] = useState(false);
   useEffect(() => {
     if (ready && session) void navigate({ to: "/", replace: true });
   }, [ready, session, navigate]);
@@ -88,14 +91,14 @@ export function AuthView() {
           <h2>Welcome back.</h2>
           <p>Sign in to your personal NWP workspace.</p>
           <form onSubmit={submit}>
-            <Field label="Email address">
+            <Field label="Email / Login ID">
               <input
                 className="field-input"
                 name="email"
-                type="email"
-                placeholder="you@example.com"
+                type="text"
+                placeholder="Email address or login ID"
                 required
-                autoComplete="email"
+                autoComplete="username"
               />
             </Field>
             <Field label="Password">
@@ -147,18 +150,25 @@ export function AuthView() {
             className="sign-in"
             variant="outline"
             onClick={() => {
-              enterDemo();
-              void navigate({ to: "/", replace: true });
+              try {
+                enterDemo();
+                void navigate({ to: "/", replace: true });
+              } catch (e) {
+                setError(e instanceof Error ? e.message : "Demo account unavailable.");
+              }
             }}
           >
             Open demo workspace
             <ArrowRight />
           </Button>
           <div className="login-note">
-            Frontend demo only. Use any valid email and a made-up password
+            Frontend demo only. Sample account: {regularDemo.email}
             <br />
-            of at least 6 characters. No real authentication is connected.
+            Password: {regularDemo.password}. No real authentication is connected.
           </div>
+          <Button variant="link" className="w-full mt-2" onClick={() => setJoin(true)}>
+            Request access
+          </Button>
         </div>
       </section>
       {forgot && (
@@ -171,7 +181,7 @@ export function AuthView() {
             {resetDone ? (
               <p className="text-xs text-muted-foreground leading-6">
                 Demo request acknowledged. No email was sent and no password was changed. You can
-                return to sign in with a made-up password or open the demo workspace.
+                ask the owner to prepare a demo recovery invitation from Account Management.
               </p>
             ) : (
               <form
@@ -207,6 +217,7 @@ export function AuthView() {
           </DialogContent>
         </Dialog>
       )}
+      {join && <JoinRequestForm onClose={() => setJoin(false)} />}
     </div>
   );
 }

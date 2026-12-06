@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { WorkspaceProvider } from "@/features/workspace/store";
 import { WorkspaceShell } from "@/features/workspace/shell";
 import { AdminProvider } from "@/features/admin/store";
+import { OwnerProvider } from "@/features/owner/store";
 import { Toaster } from "sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -133,14 +134,16 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <WorkspaceProvider>
-        <AdminProvider>
-          <WorkspaceShell>
-            <Outlet />
-          </WorkspaceShell>
-        </AdminProvider>
-        <Toaster position="bottom-right" richColors />
-      </WorkspaceProvider>
+      <OwnerProvider>
+        <WorkspaceProvider>
+          <AdminProvider>
+            <WorkspaceShell>
+              <Outlet />
+            </WorkspaceShell>
+          </AdminProvider>
+          <Toaster position="bottom-right" richColors />
+        </WorkspaceProvider>
+      </OwnerProvider>
     </QueryClientProvider>
   );
 }

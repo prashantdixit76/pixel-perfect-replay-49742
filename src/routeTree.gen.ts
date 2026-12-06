@@ -10,14 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BackendRouteImport } from './routes/backend'
 import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as VaultRouteImport } from './routes/vault'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAccountsRouteImport } from './routes/admin.accounts'
+import { Route as AdminActivityLogsRouteImport } from './routes/admin.activity-logs'
+import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
+import { Route as AdminProfileRouteImport } from './routes/admin.profile'
+import { Route as AdminRequestsRouteImport } from './routes/admin.requests'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as BackendIndexRouteImport } from './routes/backend.index'
 import { Route as BackendActivityLogsRouteImport } from './routes/backend.activity-logs'
 import { Route as BackendCategoriesRouteImport } from './routes/backend.categories'
@@ -36,6 +46,11 @@ import { Route as ProjectsProjectIdRouteImport } from './routes/projects_.$proje
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -63,6 +78,11 @@ const ReportsRoute = ReportsRouteImport.update({
   path: '/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -77,6 +97,46 @@ const VaultRoute = VaultRouteImport.update({
   id: '/vault',
   path: '/vault',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAccountsRoute = AdminAccountsRouteImport.update({
+  id: '/accounts',
+  path: '/accounts',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminActivityLogsRoute = AdminActivityLogsRouteImport.update({
+  id: '/activity-logs',
+  path: '/activity-logs',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDashboardRoute = AdminDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProfileRoute = AdminProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRequestsRoute = AdminRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
 } as any)
 const BackendIndexRoute = BackendIndexRouteImport.update({
   id: '/',
@@ -151,14 +211,23 @@ const ProjectsProjectIdRoute = ProjectsProjectIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/backend': typeof BackendRouteWithChildren
   '/calendar': typeof CalendarRoute
   '/projects': typeof ProjectsRoute
   '/reports': typeof ReportsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
   '/vault': typeof VaultRoute
+  '/admin/accounts': typeof AdminAccountsRoute
+  '/admin/activity-logs': typeof AdminActivityLogsRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/profile': typeof AdminProfileRoute
+  '/admin/requests': typeof AdminRequestsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/users': typeof AdminUsersRoute
   '/backend/activity-logs': typeof BackendActivityLogsRoute
   '/backend/categories': typeof BackendCategoriesRoute
   '/backend/dashboard': typeof BackendDashboardRoute
@@ -172,6 +241,7 @@ export interface FileRoutesByFullPath {
   '/backend/tasks': typeof BackendTasksRoute
   '/backend/vault': typeof BackendVaultRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/admin/': typeof AdminIndexRoute
   '/backend/': typeof BackendIndexRoute
 }
 export interface FileRoutesByTo {
@@ -180,9 +250,17 @@ export interface FileRoutesByTo {
   '/calendar': typeof CalendarRoute
   '/projects': typeof ProjectsRoute
   '/reports': typeof ReportsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
   '/vault': typeof VaultRoute
+  '/admin/accounts': typeof AdminAccountsRoute
+  '/admin/activity-logs': typeof AdminActivityLogsRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/profile': typeof AdminProfileRoute
+  '/admin/requests': typeof AdminRequestsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/users': typeof AdminUsersRoute
   '/backend/activity-logs': typeof BackendActivityLogsRoute
   '/backend/categories': typeof BackendCategoriesRoute
   '/backend/dashboard': typeof BackendDashboardRoute
@@ -196,19 +274,29 @@ export interface FileRoutesByTo {
   '/backend/tasks': typeof BackendTasksRoute
   '/backend/vault': typeof BackendVaultRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/admin': typeof AdminIndexRoute
   '/backend': typeof BackendIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/backend': typeof BackendRouteWithChildren
   '/calendar': typeof CalendarRoute
   '/projects': typeof ProjectsRoute
   '/reports': typeof ReportsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
   '/vault': typeof VaultRoute
+  '/admin/accounts': typeof AdminAccountsRoute
+  '/admin/activity-logs': typeof AdminActivityLogsRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/profile': typeof AdminProfileRoute
+  '/admin/requests': typeof AdminRequestsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/users': typeof AdminUsersRoute
   '/backend/activity-logs': typeof BackendActivityLogsRoute
   '/backend/categories': typeof BackendCategoriesRoute
   '/backend/dashboard': typeof BackendDashboardRoute
@@ -222,20 +310,30 @@ export interface FileRoutesById {
   '/backend/tasks': typeof BackendTasksRoute
   '/backend/vault': typeof BackendVaultRoute
   '/projects_/$projectId': typeof ProjectsProjectIdRoute
+  '/admin/': typeof AdminIndexRoute
   '/backend/': typeof BackendIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/auth'
     | '/backend'
     | '/calendar'
     | '/projects'
     | '/reports'
+    | '/reset-password'
     | '/settings'
     | '/tasks'
     | '/vault'
+    | '/admin/accounts'
+    | '/admin/activity-logs'
+    | '/admin/dashboard'
+    | '/admin/profile'
+    | '/admin/requests'
+    | '/admin/settings'
+    | '/admin/users'
     | '/backend/activity-logs'
     | '/backend/categories'
     | '/backend/dashboard'
@@ -249,6 +347,7 @@ export interface FileRouteTypes {
     | '/backend/tasks'
     | '/backend/vault'
     | '/projects/$projectId'
+    | '/admin/'
     | '/backend/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -257,9 +356,17 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/projects'
     | '/reports'
+    | '/reset-password'
     | '/settings'
     | '/tasks'
     | '/vault'
+    | '/admin/accounts'
+    | '/admin/activity-logs'
+    | '/admin/dashboard'
+    | '/admin/profile'
+    | '/admin/requests'
+    | '/admin/settings'
+    | '/admin/users'
     | '/backend/activity-logs'
     | '/backend/categories'
     | '/backend/dashboard'
@@ -273,18 +380,28 @@ export interface FileRouteTypes {
     | '/backend/tasks'
     | '/backend/vault'
     | '/projects/$projectId'
+    | '/admin'
     | '/backend'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/auth'
     | '/backend'
     | '/calendar'
     | '/projects'
     | '/reports'
+    | '/reset-password'
     | '/settings'
     | '/tasks'
     | '/vault'
+    | '/admin/accounts'
+    | '/admin/activity-logs'
+    | '/admin/dashboard'
+    | '/admin/profile'
+    | '/admin/requests'
+    | '/admin/settings'
+    | '/admin/users'
     | '/backend/activity-logs'
     | '/backend/categories'
     | '/backend/dashboard'
@@ -298,16 +415,19 @@ export interface FileRouteTypes {
     | '/backend/tasks'
     | '/backend/vault'
     | '/projects_/$projectId'
+    | '/admin/'
     | '/backend/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
   BackendRoute: typeof BackendRouteWithChildren
   CalendarRoute: typeof CalendarRoute
   ProjectsRoute: typeof ProjectsRoute
   ReportsRoute: typeof ReportsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
   TasksRoute: typeof TasksRoute
   VaultRoute: typeof VaultRoute
@@ -321,6 +441,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -358,6 +485,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -378,6 +512,62 @@ declare module '@tanstack/react-router' {
       fullPath: '/vault'
       preLoaderRoute: typeof VaultRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/accounts': {
+      id: '/admin/accounts'
+      path: '/accounts'
+      fullPath: '/admin/accounts'
+      preLoaderRoute: typeof AdminAccountsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/activity-logs': {
+      id: '/admin/activity-logs'
+      path: '/activity-logs'
+      fullPath: '/admin/activity-logs'
+      preLoaderRoute: typeof AdminActivityLogsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/dashboard': {
+      id: '/admin/dashboard'
+      path: '/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/profile': {
+      id: '/admin/profile'
+      path: '/profile'
+      fullPath: '/admin/profile'
+      preLoaderRoute: typeof AdminProfileRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/requests': {
+      id: '/admin/requests'
+      path: '/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AdminRequestsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/backend/': {
       id: '/backend/'
@@ -480,6 +670,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminAccountsRoute: typeof AdminAccountsRoute
+  AdminActivityLogsRoute: typeof AdminActivityLogsRoute
+  AdminDashboardRoute: typeof AdminDashboardRoute
+  AdminProfileRoute: typeof AdminProfileRoute
+  AdminRequestsRoute: typeof AdminRequestsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAccountsRoute: AdminAccountsRoute,
+  AdminActivityLogsRoute: AdminActivityLogsRoute,
+  AdminDashboardRoute: AdminDashboardRoute,
+  AdminProfileRoute: AdminProfileRoute,
+  AdminRequestsRoute: AdminRequestsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 interface BackendRouteChildren {
   BackendActivityLogsRoute: typeof BackendActivityLogsRoute
   BackendCategoriesRoute: typeof BackendCategoriesRoute
@@ -517,11 +731,13 @@ const BackendRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
   BackendRoute: BackendRouteWithChildren,
   CalendarRoute: CalendarRoute,
   ProjectsRoute: ProjectsRoute,
   ReportsRoute: ReportsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
   TasksRoute: TasksRoute,
   VaultRoute: VaultRoute,

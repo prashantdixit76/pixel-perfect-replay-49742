@@ -11,6 +11,7 @@ import {
   type VaultItem,
 } from "./models";
 import { demoAuthService, workspaceService, type DemoSession } from "./services";
+import { PLATFORM_EVENT } from "../owner/services";
 interface Store {
   data: WorkspaceData;
   ready: boolean;
@@ -35,18 +36,31 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [session, setSession] = useState<DemoSession | null>(null);
   useEffect(() => {
-    setData(workspaceService.load());
-    setSession(demoAuthService.load());
+    const current = demoAuthService.load();
+    setData(workspaceService.load(current?.userId));
+    setSession(current);
     setReady(true);
+    const validate = () => {
+      if (!demoAuthService.load()) {
+        demoAuthService.signOut();
+        setSession(null);
+      }
+    };
+    window.addEventListener(PLATFORM_EVENT, validate);
+    window.addEventListener("storage", validate);
+    return () => {
+      window.removeEventListener(PLATFORM_EVENT, validate);
+      window.removeEventListener("storage", validate);
+    };
   }, []);
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !session) return;
     try {
-      workspaceService.save(data);
+      workspaceService.save(data, session.userId);
     } catch {
       toast.error("Browser storage is full. Your latest changes could not be saved.");
     }
-  }, [data, ready]);
+  }, [data, ready, session]);
   const activity = (
     d: WorkspaceData,
     text: string,
@@ -178,9 +192,15 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         session,
         setData,
         signIn: async (e, p, r) => {
-          setSession(await demoAuthService.signIn(e, p, r));
+          const next = await demoAuthService.signIn(e, p, r);
+          setData(workspaceService.load(next.userId));
+          setSession(next);
         },
-        enterDemo: () => setSession(demoAuthService.enterDemo()),
+        enterDemo: () => {
+          const next = demoAuthService.enterDemo();
+          setData(workspaceService.load(next.userId));
+          setSession(next);
+        },
         signOut: () => {
           demoAuthService.signOut();
           setSession(null);
