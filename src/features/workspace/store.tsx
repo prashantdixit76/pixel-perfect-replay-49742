@@ -150,7 +150,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           ...d,
           reports: [
             ...d.reports.map((r) => (r.id === id ? { ...r, status: "Completed" as const } : r)),
-            ...(report.recurring && report.status !== "Completed"
+            ...(report.recurring
               ? [
                   {
                     ...report,
