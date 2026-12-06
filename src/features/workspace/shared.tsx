@@ -210,6 +210,7 @@ export function ProjectEditor({
     const name = value(f, "name");
     saveProject({
       id: project?.id ?? crypto.randomUUID(),
+      created: project?.created ?? project?.start ?? dateOffset(0),
       name,
       client: value(f, "client"),
       website: value(f, "website")

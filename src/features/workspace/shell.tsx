@@ -46,7 +46,8 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const notifications = getNotifications(data);
   const unread = notifications.filter((n) => !data.readNotifications.includes(n.id)).length;
   useEffect(() => {
-    if (ready && !session && path !== "/auth") void navigate({ to: "/auth", replace: true });
+    if (ready && !session && path !== "/auth" && !path.startsWith("/backend"))
+      void navigate({ to: "/auth", replace: true });
   }, [ready, session, path, navigate]);
   useEffect(() => {
     setMobile(false);
@@ -74,7 +75,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
     setProfileMenu(false);
     void navigate({ to: "/auth", replace: true });
   };
-  if (path === "/auth") return <>{children}</>;
+  if (path === "/auth" || path.startsWith("/backend")) return <>{children}</>;
   if (!ready || !session)
     return (
       <div className="loading-workspace">

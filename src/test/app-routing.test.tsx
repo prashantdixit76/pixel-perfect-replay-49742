@@ -14,4 +14,27 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it("keeps all admin pages under the separate backend layout", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    for (const path of [
+      "/backend",
+      "/backend/dashboard",
+      "/backend/projects",
+      "/backend/tasks",
+      "/backend/task-templates",
+      "/backend/categories",
+      "/backend/notifications",
+      "/backend/reports",
+      "/backend/vault",
+      "/backend/files",
+      "/backend/activity-logs",
+      "/backend/settings",
+      "/backend/profile",
+    ]) {
+      const matches = router.matchRoutes(path);
+      expect(matches.some((match) => match.routeId === "/backend")).toBe(true);
+      expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+    }
+    expect(router.matchRoutes("/").some((match) => match.routeId === "/backend")).toBe(false);
+  });
 });

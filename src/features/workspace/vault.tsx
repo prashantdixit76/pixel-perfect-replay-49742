@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { useWorkspace } from "./store";
-import { type VaultItem } from "./models";
+import { dateOffset, type VaultItem } from "./models";
 import { PageHeading, Field, IconButton, Empty, Confirm } from "./shared";
 const types = [
   { key: "credential", label: "Credentials", icon: LockKeyhole },
@@ -60,6 +60,8 @@ export function VaultView({
         type: "document",
         name: file.name,
         size: `${(file.size / 1024).toFixed(1)} KB`,
+        uploaded: dateOffset(0),
+        fileCategory: "Project documents",
         notes:
           "Simulated upload. Only the file name and size are saved; file content is not stored.",
         url: "",
@@ -298,6 +300,12 @@ function VaultEditor({
       username: kind === "credential" ? "demo@example.com" : "",
       notes: val("notes"),
       size: item?.size ?? "Demo file",
+      ...(kind === "document"
+        ? {
+            uploaded: item?.uploaded ?? dateOffset(0),
+            fileCategory: item?.fileCategory ?? "Project documents",
+          }
+        : {}),
     });
     onClose();
   }

@@ -7,6 +7,7 @@ export interface Project {
   client: string;
   website: string;
   description: string;
+  created?: string;
   start: string;
   end: string;
   status: ProjectStatus;
@@ -47,13 +48,15 @@ export interface VaultItem {
   username: string;
   notes: string;
   size: string;
+  uploaded?: string;
+  fileCategory?: string;
 }
 export interface Activity {
   id: string;
   text: string;
   projectId: string;
   date: string;
-  kind: "task" | "project" | "report";
+  kind: "task" | "project" | "report" | "file" | "settings" | "template";
 }
 export interface Profile {
   name: string;
@@ -191,6 +194,7 @@ export function createDemoData(): WorkspaceData {
         "On-page SEO & content optimization",
         "Brand visibility & local SEO",
       ][i] ?? "",
+    created: dateOffset(-35 - i * 8),
     start: dateOffset(-35 - i * 8),
     end: dateOffset(i < 6 ? ([24, 12, 18, 8, 30, 40][i] ?? 20) : -5),
     notes: "Keep all content aligned with the brand voice. Share updates before publishing.",
@@ -268,6 +272,8 @@ export function createDemoData(): WorkspaceData {
         username: "",
         notes: "Sample document · upload simulated",
         size: "2.4 MB",
+        uploaded: dateOffset(-4),
+        fileCategory: "Brand assets",
       },
       {
         id: "v3",

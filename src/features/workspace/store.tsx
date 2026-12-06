@@ -46,19 +46,18 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     } catch {
       toast.error("Browser storage is full. Your latest changes could not be saved.");
     }
-    document.documentElement.classList.toggle("dark", data.profile.theme === "dark");
   }, [data, ready]);
   const activity = (
     d: WorkspaceData,
     text: string,
     projectId: string,
-    kind: "task" | "project" | "report",
+    kind: WorkspaceData["activities"][number]["kind"],
   ): WorkspaceData => ({
     ...d,
     activities: [
       { id: crypto.randomUUID(), text, projectId, date: new Date().toISOString(), kind },
       ...d.activities,
-    ].slice(0, 30),
+    ].slice(0, 200),
   });
   const saveProject = (p: Project) => {
     setData((d) =>
@@ -69,7 +68,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
             ? d.projects.map((v) => (v.id === p.id ? p : v))
             : [p, ...d.projects],
         },
-        `${d.projects.some((v) => v.id === p.id) ? "Updated" : "Created"} ${p.name}`,
+        `${p.status === "Archived" && d.projects.find((v) => v.id === p.id)?.status !== "Archived" ? "Archived" : d.projects.some((v) => v.id === p.id) ? "Updated" : "Created"} ${p.name}`,
         p.id,
         "project",
       ),
@@ -96,7 +95,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
             ? d.tasks.map((v) => (v.id === t.id ? t : v))
             : [t, ...d.tasks],
         },
-        `${d.tasks.some((v) => v.id === t.id) ? "Updated" : "Added"} ${t.title}`,
+        `${d.tasks.find((v) => v.id === t.id)?.due !== t.due && d.tasks.some((v) => v.id === t.id) ? "Changed task deadline for" : t.status === "Completed" && d.tasks.find((v) => v.id === t.id)?.status !== "Completed" ? "Completed" : d.tasks.some((v) => v.id === t.id) ? "Updated" : "Created"} ${t.title}`,
         t.projectId,
         "task",
       ),
@@ -194,12 +193,19 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         saveReport,
         completeReport,
         saveVault: (v) => {
-          setData((d) => ({
-            ...d,
-            vault: d.vault.some((i) => i.id === v.id)
-              ? d.vault.map((i) => (i.id === v.id ? v : i))
-              : [v, ...d.vault],
-          }));
+          setData((d) =>
+            activity(
+              {
+                ...d,
+                vault: d.vault.some((i) => i.id === v.id)
+                  ? d.vault.map((i) => (i.id === v.id ? v : i))
+                  : [v, ...d.vault],
+              },
+              `${v.type === "document" ? "Uploaded file" : "Updated vault record"}: ${v.name}`,
+              v.projectId,
+              v.type === "document" ? "file" : "project",
+            ),
+          );
           toast.success("Vault item saved");
         },
         deleteVault: (id) => {

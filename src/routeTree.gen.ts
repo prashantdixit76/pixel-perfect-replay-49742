@@ -11,12 +11,26 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BackendRouteImport } from './routes/backend'
 import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as VaultRouteImport } from './routes/vault'
+import { Route as BackendIndexRouteImport } from './routes/backend.index'
+import { Route as BackendActivityLogsRouteImport } from './routes/backend.activity-logs'
+import { Route as BackendCategoriesRouteImport } from './routes/backend.categories'
+import { Route as BackendDashboardRouteImport } from './routes/backend.dashboard'
+import { Route as BackendFilesRouteImport } from './routes/backend.files'
+import { Route as BackendNotificationsRouteImport } from './routes/backend.notifications'
+import { Route as BackendProfileRouteImport } from './routes/backend.profile'
+import { Route as BackendProjectsRouteImport } from './routes/backend.projects'
+import { Route as BackendReportsRouteImport } from './routes/backend.reports'
+import { Route as BackendSettingsRouteImport } from './routes/backend.settings'
+import { Route as BackendTaskTemplatesRouteImport } from './routes/backend.task-templates'
+import { Route as BackendTasksRouteImport } from './routes/backend.tasks'
+import { Route as BackendVaultRouteImport } from './routes/backend.vault'
 import { Route as ProjectsProjectIdRouteImport } from './routes/projects_.$projectId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -27,6 +41,11 @@ const IndexRoute = IndexRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BackendRoute = BackendRouteImport.update({
+  id: '/backend',
+  path: '/backend',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalendarRoute = CalendarRouteImport.update({
@@ -59,6 +78,71 @@ const VaultRoute = VaultRouteImport.update({
   path: '/vault',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BackendIndexRoute = BackendIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BackendRoute,
+} as any)
+const BackendActivityLogsRoute = BackendActivityLogsRouteImport.update({
+  id: '/activity-logs',
+  path: '/activity-logs',
+  getParentRoute: () => BackendRoute,
+} as any)
+const BackendCategoriesRoute = BackendCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => BackendRoute,
+} as any)
+const BackendDashboardRoute = BackendDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => BackendRoute,
+} as any)
+const BackendFilesRoute = BackendFilesRouteImport.update({
+  id: '/files',
+  path: '/files',
+  getParentRoute: () => BackendRoute,
+} as any)
+const BackendNotificationsRoute = BackendNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => BackendRoute,
+} as any)
+const BackendProfileRoute = BackendProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => BackendRoute,
+} as any)
+const BackendProjectsRoute = BackendProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => BackendRoute,
+} as any)
+const BackendReportsRoute = BackendReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => BackendRoute,
+} as any)
+const BackendSettingsRoute = BackendSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => BackendRoute,
+} as any)
+const BackendTaskTemplatesRoute = BackendTaskTemplatesRouteImport.update({
+  id: '/task-templates',
+  path: '/task-templates',
+  getParentRoute: () => BackendRoute,
+} as any)
+const BackendTasksRoute = BackendTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => BackendRoute,
+} as any)
+const BackendVaultRoute = BackendVaultRouteImport.update({
+  id: '/vault',
+  path: '/vault',
+  getParentRoute: () => BackendRoute,
+} as any)
 const ProjectsProjectIdRoute = ProjectsProjectIdRouteImport.update({
   id: '/projects_/$projectId',
   path: '/projects/$projectId',
@@ -68,13 +152,27 @@ const ProjectsProjectIdRoute = ProjectsProjectIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/backend': typeof BackendRouteWithChildren
   '/calendar': typeof CalendarRoute
   '/projects': typeof ProjectsRoute
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
   '/vault': typeof VaultRoute
+  '/backend/activity-logs': typeof BackendActivityLogsRoute
+  '/backend/categories': typeof BackendCategoriesRoute
+  '/backend/dashboard': typeof BackendDashboardRoute
+  '/backend/files': typeof BackendFilesRoute
+  '/backend/notifications': typeof BackendNotificationsRoute
+  '/backend/profile': typeof BackendProfileRoute
+  '/backend/projects': typeof BackendProjectsRoute
+  '/backend/reports': typeof BackendReportsRoute
+  '/backend/settings': typeof BackendSettingsRoute
+  '/backend/task-templates': typeof BackendTaskTemplatesRoute
+  '/backend/tasks': typeof BackendTasksRoute
+  '/backend/vault': typeof BackendVaultRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/backend/': typeof BackendIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -85,32 +183,73 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
   '/vault': typeof VaultRoute
+  '/backend/activity-logs': typeof BackendActivityLogsRoute
+  '/backend/categories': typeof BackendCategoriesRoute
+  '/backend/dashboard': typeof BackendDashboardRoute
+  '/backend/files': typeof BackendFilesRoute
+  '/backend/notifications': typeof BackendNotificationsRoute
+  '/backend/profile': typeof BackendProfileRoute
+  '/backend/projects': typeof BackendProjectsRoute
+  '/backend/reports': typeof BackendReportsRoute
+  '/backend/settings': typeof BackendSettingsRoute
+  '/backend/task-templates': typeof BackendTaskTemplatesRoute
+  '/backend/tasks': typeof BackendTasksRoute
+  '/backend/vault': typeof BackendVaultRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/backend': typeof BackendIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/backend': typeof BackendRouteWithChildren
   '/calendar': typeof CalendarRoute
   '/projects': typeof ProjectsRoute
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
   '/vault': typeof VaultRoute
+  '/backend/activity-logs': typeof BackendActivityLogsRoute
+  '/backend/categories': typeof BackendCategoriesRoute
+  '/backend/dashboard': typeof BackendDashboardRoute
+  '/backend/files': typeof BackendFilesRoute
+  '/backend/notifications': typeof BackendNotificationsRoute
+  '/backend/profile': typeof BackendProfileRoute
+  '/backend/projects': typeof BackendProjectsRoute
+  '/backend/reports': typeof BackendReportsRoute
+  '/backend/settings': typeof BackendSettingsRoute
+  '/backend/task-templates': typeof BackendTaskTemplatesRoute
+  '/backend/tasks': typeof BackendTasksRoute
+  '/backend/vault': typeof BackendVaultRoute
   '/projects_/$projectId': typeof ProjectsProjectIdRoute
+  '/backend/': typeof BackendIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth'
+    | '/backend'
     | '/calendar'
     | '/projects'
     | '/reports'
     | '/settings'
     | '/tasks'
     | '/vault'
+    | '/backend/activity-logs'
+    | '/backend/categories'
+    | '/backend/dashboard'
+    | '/backend/files'
+    | '/backend/notifications'
+    | '/backend/profile'
+    | '/backend/projects'
+    | '/backend/reports'
+    | '/backend/settings'
+    | '/backend/task-templates'
+    | '/backend/tasks'
+    | '/backend/vault'
     | '/projects/$projectId'
+    | '/backend/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -121,23 +260,51 @@ export interface FileRouteTypes {
     | '/settings'
     | '/tasks'
     | '/vault'
+    | '/backend/activity-logs'
+    | '/backend/categories'
+    | '/backend/dashboard'
+    | '/backend/files'
+    | '/backend/notifications'
+    | '/backend/profile'
+    | '/backend/projects'
+    | '/backend/reports'
+    | '/backend/settings'
+    | '/backend/task-templates'
+    | '/backend/tasks'
+    | '/backend/vault'
     | '/projects/$projectId'
+    | '/backend'
   id:
     | '__root__'
     | '/'
     | '/auth'
+    | '/backend'
     | '/calendar'
     | '/projects'
     | '/reports'
     | '/settings'
     | '/tasks'
     | '/vault'
+    | '/backend/activity-logs'
+    | '/backend/categories'
+    | '/backend/dashboard'
+    | '/backend/files'
+    | '/backend/notifications'
+    | '/backend/profile'
+    | '/backend/projects'
+    | '/backend/reports'
+    | '/backend/settings'
+    | '/backend/task-templates'
+    | '/backend/tasks'
+    | '/backend/vault'
     | '/projects_/$projectId'
+    | '/backend/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
+  BackendRoute: typeof BackendRouteWithChildren
   CalendarRoute: typeof CalendarRoute
   ProjectsRoute: typeof ProjectsRoute
   ReportsRoute: typeof ReportsRoute
@@ -161,6 +328,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/backend': {
+      id: '/backend'
+      path: '/backend'
+      fullPath: '/backend'
+      preLoaderRoute: typeof BackendRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calendar': {
@@ -205,6 +379,97 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VaultRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/backend/': {
+      id: '/backend/'
+      path: '/'
+      fullPath: '/backend/'
+      preLoaderRoute: typeof BackendIndexRouteImport
+      parentRoute: typeof BackendRoute
+    }
+    '/backend/activity-logs': {
+      id: '/backend/activity-logs'
+      path: '/activity-logs'
+      fullPath: '/backend/activity-logs'
+      preLoaderRoute: typeof BackendActivityLogsRouteImport
+      parentRoute: typeof BackendRoute
+    }
+    '/backend/categories': {
+      id: '/backend/categories'
+      path: '/categories'
+      fullPath: '/backend/categories'
+      preLoaderRoute: typeof BackendCategoriesRouteImport
+      parentRoute: typeof BackendRoute
+    }
+    '/backend/dashboard': {
+      id: '/backend/dashboard'
+      path: '/dashboard'
+      fullPath: '/backend/dashboard'
+      preLoaderRoute: typeof BackendDashboardRouteImport
+      parentRoute: typeof BackendRoute
+    }
+    '/backend/files': {
+      id: '/backend/files'
+      path: '/files'
+      fullPath: '/backend/files'
+      preLoaderRoute: typeof BackendFilesRouteImport
+      parentRoute: typeof BackendRoute
+    }
+    '/backend/notifications': {
+      id: '/backend/notifications'
+      path: '/notifications'
+      fullPath: '/backend/notifications'
+      preLoaderRoute: typeof BackendNotificationsRouteImport
+      parentRoute: typeof BackendRoute
+    }
+    '/backend/profile': {
+      id: '/backend/profile'
+      path: '/profile'
+      fullPath: '/backend/profile'
+      preLoaderRoute: typeof BackendProfileRouteImport
+      parentRoute: typeof BackendRoute
+    }
+    '/backend/projects': {
+      id: '/backend/projects'
+      path: '/projects'
+      fullPath: '/backend/projects'
+      preLoaderRoute: typeof BackendProjectsRouteImport
+      parentRoute: typeof BackendRoute
+    }
+    '/backend/reports': {
+      id: '/backend/reports'
+      path: '/reports'
+      fullPath: '/backend/reports'
+      preLoaderRoute: typeof BackendReportsRouteImport
+      parentRoute: typeof BackendRoute
+    }
+    '/backend/settings': {
+      id: '/backend/settings'
+      path: '/settings'
+      fullPath: '/backend/settings'
+      preLoaderRoute: typeof BackendSettingsRouteImport
+      parentRoute: typeof BackendRoute
+    }
+    '/backend/task-templates': {
+      id: '/backend/task-templates'
+      path: '/task-templates'
+      fullPath: '/backend/task-templates'
+      preLoaderRoute: typeof BackendTaskTemplatesRouteImport
+      parentRoute: typeof BackendRoute
+    }
+    '/backend/tasks': {
+      id: '/backend/tasks'
+      path: '/tasks'
+      fullPath: '/backend/tasks'
+      preLoaderRoute: typeof BackendTasksRouteImport
+      parentRoute: typeof BackendRoute
+    }
+    '/backend/vault': {
+      id: '/backend/vault'
+      path: '/vault'
+      fullPath: '/backend/vault'
+      preLoaderRoute: typeof BackendVaultRouteImport
+      parentRoute: typeof BackendRoute
+    }
     '/projects_/$projectId': {
       id: '/projects_/$projectId'
       path: '/projects/$projectId'
@@ -215,9 +480,45 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface BackendRouteChildren {
+  BackendActivityLogsRoute: typeof BackendActivityLogsRoute
+  BackendCategoriesRoute: typeof BackendCategoriesRoute
+  BackendDashboardRoute: typeof BackendDashboardRoute
+  BackendFilesRoute: typeof BackendFilesRoute
+  BackendNotificationsRoute: typeof BackendNotificationsRoute
+  BackendProfileRoute: typeof BackendProfileRoute
+  BackendProjectsRoute: typeof BackendProjectsRoute
+  BackendReportsRoute: typeof BackendReportsRoute
+  BackendSettingsRoute: typeof BackendSettingsRoute
+  BackendTaskTemplatesRoute: typeof BackendTaskTemplatesRoute
+  BackendTasksRoute: typeof BackendTasksRoute
+  BackendVaultRoute: typeof BackendVaultRoute
+  BackendIndexRoute: typeof BackendIndexRoute
+}
+
+const BackendRouteChildren: BackendRouteChildren = {
+  BackendActivityLogsRoute: BackendActivityLogsRoute,
+  BackendCategoriesRoute: BackendCategoriesRoute,
+  BackendDashboardRoute: BackendDashboardRoute,
+  BackendFilesRoute: BackendFilesRoute,
+  BackendNotificationsRoute: BackendNotificationsRoute,
+  BackendProfileRoute: BackendProfileRoute,
+  BackendProjectsRoute: BackendProjectsRoute,
+  BackendReportsRoute: BackendReportsRoute,
+  BackendSettingsRoute: BackendSettingsRoute,
+  BackendTaskTemplatesRoute: BackendTaskTemplatesRoute,
+  BackendTasksRoute: BackendTasksRoute,
+  BackendVaultRoute: BackendVaultRoute,
+  BackendIndexRoute: BackendIndexRoute,
+}
+
+const BackendRouteWithChildren =
+  BackendRoute._addFileChildren(BackendRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
+  BackendRoute: BackendRouteWithChildren,
   CalendarRoute: CalendarRoute,
   ProjectsRoute: ProjectsRoute,
   ReportsRoute: ReportsRoute,
