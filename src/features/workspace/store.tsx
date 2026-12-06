@@ -1,0 +1,219 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { toast } from "sonner";
+import {
+  createDemoData,
+  dateOffset,
+  nextMonthlyDue,
+  type WorkspaceData,
+  type Project,
+  type Task,
+  type Report,
+  type VaultItem,
+} from "./models";
+import { demoAuthService, workspaceService, type DemoSession } from "./services";
+interface Store {
+  data: WorkspaceData;
+  ready: boolean;
+  session: DemoSession | null;
+  setData: React.Dispatch<React.SetStateAction<WorkspaceData>>;
+  signIn: (email: string, password: string, remember: boolean) => Promise<void>;
+  enterDemo: () => void;
+  signOut: () => void;
+  saveProject: (p: Project) => void;
+  deleteProject: (id: string) => void;
+  saveTask: (t: Task) => void;
+  deleteTask: (id: string) => void;
+  completeTask: (id: string) => void;
+  saveReport: (r: Report) => void;
+  completeReport: (id: string) => void;
+  saveVault: (v: VaultItem) => void;
+  deleteVault: (id: string) => void;
+}
+const Context = createContext<Store | null>(null);
+export function WorkspaceProvider({ children }: { children: ReactNode }) {
+  const [data, setData] = useState<WorkspaceData>(createDemoData);
+  const [ready, setReady] = useState(false);
+  const [session, setSession] = useState<DemoSession | null>(null);
+  useEffect(() => {
+    setData(workspaceService.load());
+    setSession(demoAuthService.load());
+    setReady(true);
+  }, []);
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      workspaceService.save(data);
+    } catch {
+      toast.error("Browser storage is full. Your latest changes could not be saved.");
+    }
+    document.documentElement.classList.toggle("dark", data.profile.theme === "dark");
+  }, [data, ready]);
+  const activity = (
+    d: WorkspaceData,
+    text: string,
+    projectId: string,
+    kind: "task" | "project" | "report",
+  ): WorkspaceData => ({
+    ...d,
+    activities: [
+      { id: crypto.randomUUID(), text, projectId, date: new Date().toISOString(), kind },
+      ...d.activities,
+    ].slice(0, 30),
+  });
+  const saveProject = (p: Project) => {
+    setData((d) =>
+      activity(
+        {
+          ...d,
+          projects: d.projects.some((v) => v.id === p.id)
+            ? d.projects.map((v) => (v.id === p.id ? p : v))
+            : [p, ...d.projects],
+        },
+        `${d.projects.some((v) => v.id === p.id) ? "Updated" : "Created"} ${p.name}`,
+        p.id,
+        "project",
+      ),
+    );
+    toast.success("Project saved");
+  };
+  const deleteProject = (id: string) => {
+    setData((d) => ({
+      ...d,
+      projects: d.projects.filter((p) => p.id !== id),
+      tasks: d.tasks.filter((t) => t.projectId !== id),
+      reports: d.reports.filter((r) => r.projectId !== id),
+      vault: d.vault.filter((v) => v.projectId !== id),
+      activities: d.activities.filter((a) => a.projectId !== id),
+    }));
+    toast.success("Project deleted");
+  };
+  const saveTask = (t: Task) => {
+    setData((d) =>
+      activity(
+        {
+          ...d,
+          tasks: d.tasks.some((v) => v.id === t.id)
+            ? d.tasks.map((v) => (v.id === t.id ? t : v))
+            : [t, ...d.tasks],
+        },
+        `${d.tasks.some((v) => v.id === t.id) ? "Updated" : "Added"} ${t.title}`,
+        t.projectId,
+        "task",
+      ),
+    );
+    toast.success("Task saved");
+  };
+  const deleteTask = (id: string) => {
+    setData((d) => ({ ...d, tasks: d.tasks.filter((t) => t.id !== id) }));
+    toast.success("Task deleted");
+  };
+  const completeTask = (id: string) => {
+    setData((d) => {
+      const t = d.tasks.find((v) => v.id === id);
+      if (!t) return d;
+      const completed = t.status !== "Completed";
+      return activity(
+        {
+          ...d,
+          tasks: d.tasks.map((v) =>
+            v.id === id
+              ? {
+                  ...v,
+                  status: completed ? "Completed" : "Pending",
+                  completed: completed ? dateOffset(0) : null,
+                }
+              : v,
+          ),
+        },
+        `${completed ? "Completed" : "Reopened"} ${t.title}`,
+        t.projectId,
+        "task",
+      );
+    });
+  };
+  const saveReport = (r: Report) => {
+    setData((d) => ({
+      ...d,
+      reports: d.reports.some((v) => v.id === r.id)
+        ? d.reports.map((v) => (v.id === r.id ? r : v))
+        : [r, ...d.reports],
+    }));
+    toast.success("Report schedule saved");
+  };
+  const completeReport = (id: string) => {
+    setData((d) => {
+      const report = d.reports.find((r) => r.id === id);
+      if (!report || report.status === "Completed") return d;
+      const nextDue = nextMonthlyDue(report.due);
+      return activity(
+        {
+          ...d,
+          reports: [
+            ...d.reports.map((r) => (r.id === id ? { ...r, status: "Completed" as const } : r)),
+            ...(report.recurring && report.status !== "Completed"
+              ? [
+                  {
+                    ...report,
+                    id: crypto.randomUUID(),
+                    due: nextDue,
+                    status: "Pending" as const,
+                    url: "",
+                    notes: "",
+                  },
+                ]
+              : []),
+          ],
+        },
+        "Completed monthly report",
+        report.projectId,
+        "report",
+      );
+    });
+    toast.success("Report marked complete");
+  };
+  return (
+    <Context.Provider
+      value={{
+        data,
+        ready,
+        session,
+        setData,
+        signIn: async (e, p, r) => {
+          setSession(await demoAuthService.signIn(e, p, r));
+        },
+        enterDemo: () => setSession(demoAuthService.enterDemo()),
+        signOut: () => {
+          demoAuthService.signOut();
+          setSession(null);
+        },
+        saveProject,
+        deleteProject,
+        saveTask,
+        deleteTask,
+        completeTask,
+        saveReport,
+        completeReport,
+        saveVault: (v) => {
+          setData((d) => ({
+            ...d,
+            vault: d.vault.some((i) => i.id === v.id)
+              ? d.vault.map((i) => (i.id === v.id ? v : i))
+              : [v, ...d.vault],
+          }));
+          toast.success("Vault item saved");
+        },
+        deleteVault: (id) => {
+          setData((d) => ({ ...d, vault: d.vault.filter((v) => v.id !== id) }));
+          toast.success("Vault item removed");
+        },
+      }}
+    >
+      {children}
+    </Context.Provider>
+  );
+}
+export function useWorkspace() {
+  const store = useContext(Context);
+  if (!store) throw new Error("WorkspaceProvider is required");
+  return store;
+}

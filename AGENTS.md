@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## NWP architecture
+- Keep domain types and calculations in `src/features/workspace/models.ts`, with browser persistence and demo authentication behind replaceable service adapters; this avoids coupling the UI to future backend choices.
+- The root workspace provider owns cross-page state and the shell hides private demo screens until a demo session exists; frontend gating is an interaction prototype, not a security boundary.
+- Keep vault items metadata-only and credentials dummy-only until encrypted authenticated storage is integrated; masking must never be presented as encryption.
+- Content pages are top-level TanStack routes with leaf metadata; the project detail route is un-nested to avoid rendering the project list around the workspace.
